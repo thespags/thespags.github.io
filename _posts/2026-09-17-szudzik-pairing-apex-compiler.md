@@ -23,7 +23,7 @@ That packed int became the cache key:
 ```java
 public Location intern(final int x, final int y) {
     if (x < 0 || x > Short.MAX_VALUE || y < 0 || y > Short.MAX_VALUE) {
-        return new Location(x, y);
+        return interner.intern(new Location(x, y));
     }
     final int key = szudzik(x, y);
     return cache.get(key, () -> new Location(x, y));
@@ -31,6 +31,8 @@ public Location intern(final int x, final int y) {
 ```
 
 A hit returns the cached value without constructing anything new. That's the actual source of the memory saving: not the pairing math by itself, but the packed int making a lookup cheap enough to skip allocating on every call.
+
+Why not just use `interner` for everything, instead of bounding the fast path to `Short.MAX_VALUE`? A generic interner compares objects using `equals`/`hashCode`. To check for a hit, it first needs an object to compare, so it has to build one every time, whether or not a match already exists. The packed int works differently. Building it needs no object at all, so the cache can check for a hit before building anything, and only builds a new `Location` on an actual miss. That is where the savings come from, and it only works for values small enough that squaring them still fits in an `int`. A `long` key could have covered every possible `int` pair and removed the bound completely. But a `long` key is twice the size of an `int` key, and the cache can hold hundreds of thousands of entries. That extra size would have eaten into our memory savings, just to handle row or column numbers far larger than what most files produce. So values outside the bound are still interned: repeated occurrences of the same pair still end up sharing one instance.
 
 ## Result
 
