@@ -21,12 +21,12 @@ To understand why this works, define the **shell** of a point as:
 > **Definition.** For $M \in \mathbb{N}$, the $M$-shell in $\mathbb{N}^2$ is:
 > $$S_M = \{(x, y) \in \mathbb{N}^2 : \max(x, y) = M\}$$
 
-The shells partition $\mathbb{N}^2$ — every point belongs to exactly one shell. Shell $M$ contains exactly $(M+1)^2 - M^2 = 2M+1$ points.
+The shells partition $\mathbb{N}^2$: every point belongs to exactly one shell. Shell $M$ contains exactly $(M+1)^2 - M^2 = 2M+1$ points.
 
 Szudzik enumerates the shells in order $M = 0, 1, 2, \ldots$ and within each shell assigns consecutive values starting from $M^2$:
 
-- **$y = M$ face** ($y = M,\ x < M$): values $M^2, \ldots, M^2+M-1$ — $M$ points
-- **$x = M$ face** ($x = M,\ y \leq M$): values $M^2+M, \ldots, M^2+2M$ — $M+1$ points
+- **$y = M$ face** ($y = M,\ x < M$): values $M^2, \ldots, M^2+M-1$ ($M$ points)
+- **$x = M$ face** ($x = M,\ y \leq M$): values $M^2+M, \ldots, M^2+2M$ ($M+1$ points)
 
 Since $M + (M+1) = 2M+1$, this exactly covers $[M^2,\ (M+1)^2 - 1]$, and because the shells cover disjoint ranges, $f$ is a bijection.
 
@@ -83,17 +83,17 @@ For a point $\mathbf{p} = (p_1, \ldots, p_d) \in \mathbb{N}^d$, let $M = \max_i 
 
 $$T = \{i \in \{1,\ldots,d\} : p_i = M\}$$
 
-the coordinate indices pinned at $M$. The free coordinates are the remaining $d - |T|$ values $(p_i)_{i \notin T}$, listed in index order as $(f_0, \ldots, f_{d-|T|-1})$.
+the coordinate indices pinned at $M$. The free coordinates are the remaining $d - \lvert T\rvert$ values $(p_i)_{i \notin T}$, listed in index order as $(f_0, \ldots, f_{d-\lvert T\rvert-1})$.
 
 ### Definition
 
-For any non-empty subset $T \subseteq \{1,\ldots,d\}$, let $\text{rank}(T)$ be the 0-based position of $T$ among subsets of the same size $|T|$, ordered reverse-lexicographically. Define:
+For any non-empty subset $T \subseteq \{1,\ldots,d\}$, let $\text{rank}(T)$ be the 0-based position of $T$ among subsets of the same size $\lvert T\rvert$, ordered reverse-lexicographically. Define:
 
-$$\text{face\_start}(T) = \sum_{k=1}^{|T|-1} \binom{d}{k} M^{d-k} \;+\; \text{rank}(T) \cdot M^{d-|T|}$$
+$$\text{face\_start}(T) = \sum_{k=1}^{\lvert T\rvert-1} \binom{d}{k} M^{d-k} \;+\; \text{rank}(T) \cdot M^{d-\lvert T\rvert}$$
 
-For a point $\mathbf{p}$ with fixed set $T$ and free coordinates $(f_0, \ldots, f_{d-|T|-1})$, define:
+For a point $\mathbf{p}$ with fixed set $T$ and free coordinates $(f_0, \ldots, f_{d-\lvert T\rvert-1})$, define:
 
-$$\text{offset}(\mathbf{p}) = \sum_{j=0}^{d-|T|-1} f_j \cdot M^{d-|T|-1-j}$$
+$$\text{offset}(\mathbf{p}) = \sum_{j=0}^{d-\lvert T\rvert-1} f_j \cdot M^{d-\lvert T\rvert-1-j}$$
 
 ### Theorem
 
@@ -115,13 +115,13 @@ The face types $\{F_T : T \subseteq \{1,\ldots,d\},\ T \neq \emptyset\}$ partiti
 
 $$F_T = \{\mathbf{p} \in S_M : \{i : p_i = M\} = T\}$$
 
-Each face $F_T$ is in bijection with $\{0,\ldots,M-1\}^{d-|T|}$ via the free coordinates, so $|F_T| = M^{d-|T|}$.
+Each face $F_T$ is in bijection with $\{0,\ldots,M-1\}^{d-\lvert T\rvert}$ via the free coordinates, so $\lvert F_T\rvert = M^{d-\lvert T\rvert}$.
 
 **Step 3: Total count via the Binomial Theorem.**
 
 Summing over all non-empty $T$:
 
-$$|S_M| = \sum_{k=1}^{d} \binom{d}{k} M^{d-k} = (M+1)^d - M^d$$
+$$\lvert S_M\rvert = \sum_{k=1}^{d} \binom{d}{k} M^{d-k} = (M+1)^d - M^d$$
 
 where the last equality is the Binomial Theorem with the $k=0$ term ($M^d$) moved to the left. So the faces exactly tile $[M^d,\ (M+1)^d - 1]$ with no gaps:
 
@@ -151,7 +151,7 @@ Therefore $\text{dense}_d$ is a bijection. $\square$
 
 Let $\mathbf{p} = (p_1, \ldots, p_d) \in \mathbb{N}^d$. Define:
 
-$$M = \max(p_1, \ldots, p_d), \qquad T = \{i : p_i = M\}, \qquad K = |T|$$
+$$M = \max(p_1, \ldots, p_d), \qquad T = \{i : p_i = M\}, \qquad K = \lvert T\rvert$$
 
 Let $(f_0, \ldots, f_{d-K-1})$ be the free coordinates ($p_i$ for $i \notin T$, in index order). Then:
 
@@ -171,25 +171,25 @@ $$\boxed{\text{dense}_d(\mathbf{p}) = M^d + \text{face\_start}(T) + \text{offset
 
 Given $v \in \mathbb{N}$, recover $\mathbf{p} \in \mathbb{N}^d$:
 
-**Step 1 — Shell:**
+**Step 1: Shell**
 
 $$M = \lfloor v^{1/d} \rfloor, \qquad \text{rem} = v - M^d$$
 
 (Correct for floating-point drift: increment $M$ while $(M+1)^d \leq v$.)
 
-**Step 2 — Face type:**
+**Step 2: Face type**
 
 Walk face types $T_1, T_2, \ldots$ in forward-map order. Find $j$ such that:
 
-$$\sum_{i < j} M^{d-|T_i|} \;\leq\; \text{rem} \;<\; \sum_{i \leq j} M^{d-|T_i|}$$
+$$\sum_{i < j} M^{d-\lvert T_i\rvert} \;\leq\; \text{rem} \;<\; \sum_{i \leq j} M^{d-\lvert T_i\rvert}$$
 
-then set $\text{rem}' = \text{rem} - \sum_{i < j} M^{d-|T_i|}$.
+then set $\text{rem}' = \text{rem} - \sum_{i < j} M^{d-\lvert T_i\rvert}$.
 
-**Step 3 — Free coordinates** ($K = |T_j|$):
+**Step 3: Free coordinates** ($K = \lvert T_j\rvert$)
 
 $$f_\ell = \left\lfloor \frac{\text{rem}'}{M^{d-K-1-\ell}} \right\rfloor \bmod M \qquad \text{for } \ell = 0, \ldots, d-K-1$$
 
-**Step 4 — Reconstruct:**
+**Step 4: Reconstruct**
 
 $$p_i = \begin{cases} M & i \in T_j \\ f_\ell & \ell = \text{rank of } i \text{ among } \{1,\ldots,d\} \setminus T_j \end{cases}$$
 

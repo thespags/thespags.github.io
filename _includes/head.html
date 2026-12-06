@@ -11,6 +11,7 @@
 
   <link rel="stylesheet" href="{{ "/assets/main.css" | relative_url }}">
   <link rel="stylesheet" type="text/css" href="/css/override.css">
+  <link rel="stylesheet" type="text/css" href="/css/rouge-github.css">
 
   {% feed_meta %}
 
@@ -30,7 +31,13 @@
   <script type="text/javascript" src="/js/highlightjs/languages/powershell.min.js"></script>
   <script type="text/javascript" src="/js/highlightjs/languages/tsql.min.js"></script>
 
-  <script type="text/javascript"> hljs.highlightAll(); </script>
+  <script type="text/javascript">
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('pre code').forEach(function (el) {
+        if (!el.closest('.highlight')) hljs.highlightElement(el);
+      });
+    });
+  </script>
   <!-- end highlight.js support -->
 
   <!-- Begin MathJax support -->

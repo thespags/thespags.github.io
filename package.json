@@ -1,0 +1,7 @@
+{
+  "name": "thespags-render-check",
+  "private": true,
+  "devDependencies": {
+    "playwright": "1.48.0"
+  }
+}

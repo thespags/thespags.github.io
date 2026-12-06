@@ -1,5 +1,5 @@
-Here you can say lots of fun things about your site.
+Notes on systems, infrastructure, and the occasional math proof.
 
-Maybe say a some things about yourself.
+I'm Jimmy Spagnola. This is where I write up things I've dug into deeply enough to want a record of: CI/build infrastructure, tooling, and math on the side.
 
-Or maybe what you plan to blog about.
+See the [archive](archive.html) for all posts.
