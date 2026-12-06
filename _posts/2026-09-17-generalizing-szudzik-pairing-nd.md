@@ -21,12 +21,12 @@ To understand why this works, define the **shell** of a point as:
 > **Definition.** For $M \in \mathbb{N}$, the $M$-shell in $\mathbb{N}^2$ is:
 > $$S_M = \{(x, y) \in \mathbb{N}^2 : \max(x, y) = M\}$$
 
-The shells partition $\mathbb{N}^2$ — every point belongs to exactly one shell. Shell $M$ contains exactly $(M+1)^2 - M^2 = 2M+1$ points.
+The shells partition $\mathbb{N}^2$: every point belongs to exactly one shell. Shell $M$ contains exactly $(M+1)^2 - M^2 = 2M+1$ points.
 
 Szudzik enumerates the shells in order $M = 0, 1, 2, \ldots$ and within each shell assigns consecutive values starting from $M^2$:
 
-- **$y = M$ face** ($y = M,\ x < M$): values $M^2, \ldots, M^2+M-1$ — $M$ points
-- **$x = M$ face** ($x = M,\ y \leq M$): values $M^2+M, \ldots, M^2+2M$ — $M+1$ points
+- **$y = M$ face** ($y = M,\ x < M$): values $M^2, \ldots, M^2+M-1$ ($M$ points)
+- **$x = M$ face** ($x = M,\ y \leq M$): values $M^2+M, \ldots, M^2+2M$ ($M+1$ points)
 
 Since $M + (M+1) = 2M+1$, this exactly covers $[M^2,\ (M+1)^2 - 1]$, and because the shells cover disjoint ranges, $f$ is a bijection.
 
@@ -171,13 +171,13 @@ $$\boxed{\text{dense}_d(\mathbf{p}) = M^d + \text{face\_start}(T) + \text{offset
 
 Given $v \in \mathbb{N}$, recover $\mathbf{p} \in \mathbb{N}^d$:
 
-**Step 1 — Shell:**
+**Step 1: Shell**
 
 $$M = \lfloor v^{1/d} \rfloor, \qquad \text{rem} = v - M^d$$
 
 (Correct for floating-point drift: increment $M$ while $(M+1)^d \leq v$.)
 
-**Step 2 — Face type:**
+**Step 2: Face type**
 
 Walk face types $T_1, T_2, \ldots$ in forward-map order. Find $j$ such that:
 
@@ -185,11 +185,11 @@ $$\sum_{i < j} M^{d-\lvert T_i\rvert} \;\leq\; \text{rem} \;<\; \sum_{i \leq j} 
 
 then set $\text{rem}' = \text{rem} - \sum_{i < j} M^{d-\lvert T_i\rvert}$.
 
-**Step 3 — Free coordinates** ($K = \lvert T_j\rvert$):
+**Step 3: Free coordinates** ($K = \lvert T_j\rvert$)
 
 $$f_\ell = \left\lfloor \frac{\text{rem}'}{M^{d-K-1-\ell}} \right\rfloor \bmod M \qquad \text{for } \ell = 0, \ldots, d-K-1$$
 
-**Step 4 — Reconstruct:**
+**Step 4: Reconstruct**
 
 $$p_i = \begin{cases} M & i \in T_j \\ f_\ell & \ell = \text{rank of } i \text{ among } \{1,\ldots,d\} \setminus T_j \end{cases}$$
 
