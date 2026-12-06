@@ -32,8 +32,10 @@
   <script type="text/javascript" src="/js/highlightjs/languages/tsql.min.js"></script>
 
   <script type="text/javascript">
-    document.querySelectorAll('pre code').forEach(function (el) {
-      if (!el.closest('.highlight')) hljs.highlightElement(el);
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('pre code').forEach(function (el) {
+        if (!el.closest('.highlight')) hljs.highlightElement(el);
+      });
     });
   </script>
   <!-- end highlight.js support -->

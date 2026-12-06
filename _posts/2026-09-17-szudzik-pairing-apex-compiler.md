@@ -22,6 +22,9 @@ That packed int became the cache key:
 
 ```java
 public Location intern(final int x, final int y) {
+    if (x < 0 || x > Short.MAX_VALUE || y < 0 || y > Short.MAX_VALUE) {
+        return new Location(x, y);
+    }
     final int key = szudzik(x, y);
     return cache.get(key, () -> new Location(x, y));
 }

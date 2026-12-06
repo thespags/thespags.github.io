@@ -6,6 +6,7 @@ tags: Infrastructure
 
 This composite action exchanges GitHub's OIDC identity for a short-lived Artifactory token, built from JFrog's [guide on secure GitHub OIDC access](https://jfrog.com/blog/secure-access-development-jfrog-github-oidc/), then uses it to log in to the Artifactory Docker registry, set up the JFrog CLI, and configure `.netrc`/`GOPROXY` for Go, without a long-lived Artifactory credential ever living in the repo. When a repo isn't wired up for Artifactory, it falls back to plain GitHub auth instead.
 
+{% raw %}
 ```yaml
 name: "Setup Artifactory"
 description: |
@@ -108,3 +109,4 @@ runs:
         cat ~/.netrc
         git config --global --add url."https://lacework-releng:${GITHUB_RELENG_TOKEN}@github.com/".insteadOf "https://github.com/"
 ```
+{% endraw %}
